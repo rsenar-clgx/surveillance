@@ -1,0 +1,40 @@
+name: 'ampd_cp'
+version: '1.0.0'
+config-version: 2
+
+profile: 'ampd_cp'
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+analysis-paths: ["analyses"]
+snapshot-paths: ["snapshots"]
+
+vars:
+  domain: "cp"
+  product_group: "CP"
+  owner: "jojensen_at_corelogic_dot_com"
+  managed_by: "devops"
+  loading_log: "01_CP_Loading_Log"
+  ampd_system_log: "ampd_System_Logs"
+  dist_shift_threshold: 0.1
+  record_count_drop_threshold: 0.05
+  fill_rate_drop_threshold: 0.1
+
+models:
+  ampd_cp:
+    staging:
+      +schema: "ampd_01_cp"
+      +materialized: incremental
+      +incremental_strategy: merge
+      +tags: ["staging", "cp"]
+    intermediate:
+      +schema: "ampd_02_cp"
+      +materialized: incremental
+      +incremental_strategy: merge
+      +tags: ["intermediate", "cp"]
+    marts:
+      +schema: "ampd_02_cp"
+      +materialized: table
+      +tags: ["marts", "cp"]

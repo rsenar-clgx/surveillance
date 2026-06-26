@@ -1,0 +1,328 @@
+version: 2
+
+models:
+  # ============================================================
+  # Previous-run views (pr — PREDICTION_COMPLETE)
+  # ============================================================
+  - name: int_cp__pr_occ_ent_output_prev
+    description: >
+      Occupancy enterprise output filtered to the most recent QC-validated
+      (QC_VALIDATION_SUCCESS) PREDICTION_COMPLETE run. Used as the baseline
+      for distribution shift and volume checks.
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+
+  - name: int_cp__pr_occ_gov_output_prev
+    description: "Occupancy government output — previous successful run baseline."
+    columns:
+      - name: srb_key
+        tests: [not_null]
+
+  - name: int_cp__pr_cst_ent_output_prev
+    description: "Construction type enterprise output — previous successful run baseline."
+  - name: int_cp__pr_cst_gov_output_prev
+    description: "Construction type government output — previous successful run baseline."
+  - name: int_cp__pr_cns_ent_output_prev
+    description: "Census enterprise output — previous successful run baseline."
+  - name: int_cp__pr_cns_gov_output_prev
+    description: "Census government output — previous successful run baseline."
+  - name: int_cp__pr_csf_ent_output_prev
+    description: "Collateral score factor enterprise output — previous successful run baseline."
+  - name: int_cp__pr_csf_gov_output_prev
+    description: "Collateral score factor government output — previous successful run baseline."
+  - name: int_cp__pr_cac_ent_output_prev
+    description: "CAC enterprise output — previous successful run baseline."
+  - name: int_cp__pr_cac_gov_output_prev
+    description: "CAC government output — previous successful run baseline."
+
+  # ============================================================
+  # Previous-run views (pp — PREDICTION_PRERUN)
+  # ============================================================
+  - name: int_cp__pp_occ_ent_input_prev
+    description: "Occupancy enterprise input — previous pre-run baseline."
+  - name: int_cp__pp_occ_gov_input_prev
+    description: "Occupancy government input — previous pre-run baseline."
+  - name: int_cp__pp_cst_ent_input_prev
+    description: "Construction type enterprise input — previous pre-run baseline."
+  - name: int_cp__pp_cst_gov_input_prev
+    description: "Construction type government input — previous pre-run baseline."
+  - name: int_cp__pp_cns_ent_input_prev
+    description: "Census enterprise input — previous pre-run baseline."
+  - name: int_cp__pp_cns_gov_input_prev
+    description: "Census government input — previous pre-run baseline."
+  - name: int_cp__pp_csf_ent_input_prev
+    description: "CSF enterprise input — previous pre-run baseline."
+  - name: int_cp__pp_csf_gov_input_prev
+    description: "CSF government input — previous pre-run baseline."
+  - name: int_cp__pp_cac_ent_input_prev
+    description: "CAC enterprise input — previous pre-run baseline."
+  - name: int_cp__pp_cac_gov_input_prev
+    description: "CAC government input — previous pre-run baseline."
+
+  # ============================================================
+  # Fill-rate QC metrics (pr)
+  # ============================================================
+  - name: int_cp__pr_occ_ent_qc_metrics_fillrate
+    description: "Fill-rate metrics for occupancy enterprise output — PREDICTION_COMPLETE."
+    columns:
+      - name: mdl_name
+        tests: [not_null]
+      - name: mdl_version
+        tests: [not_null]
+      - name: feature_name
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+
+  - name: int_cp__pr_occ_gov_qc_metrics_fillrate
+    description: "Fill-rate metrics for occupancy government output — PREDICTION_COMPLETE."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+
+  - name: int_cp__pr_cst_ent_qc_metrics_fillrate
+    description: "Fill-rate metrics for construction type enterprise output — PREDICTION_COMPLETE."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+
+  - name: int_cp__pr_cst_gov_qc_metrics_fillrate
+    description: "Fill-rate metrics for construction type government output — PREDICTION_COMPLETE."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+
+  - name: int_cp__pr_cns_ent_qc_metrics_fillrate
+    description: "Fill-rate metrics for census enterprise output — PREDICTION_COMPLETE."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+
+  - name: int_cp__pr_cns_gov_qc_metrics_fillrate
+    description: "Fill-rate metrics for census government output — PREDICTION_COMPLETE."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+
+  - name: int_cp__pr_csf_ent_qc_metrics_fillrate
+    description: "Fill-rate metrics for CSF enterprise output — PREDICTION_COMPLETE."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+
+  - name: int_cp__pr_csf_gov_qc_metrics_fillrate
+    description: "Fill-rate metrics for CSF government output — PREDICTION_COMPLETE."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+
+  - name: int_cp__pr_cac_ent_qc_metrics_fillrate
+    description: "Fill-rate metrics for CAC enterprise output — PREDICTION_COMPLETE."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+
+  - name: int_cp__pr_cac_gov_qc_metrics_fillrate
+    description: "Fill-rate metrics for CAC government output — PREDICTION_COMPLETE."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+
+  # ============================================================
+  # Fill-rate QC metrics (pp)
+  # ============================================================
+  - name: int_cp__pp_occ_ent_qc_metrics_fillrate
+    description: "Fill-rate metrics for occupancy enterprise input — PREDICTION_PRERUN."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+  - name: int_cp__pp_occ_gov_qc_metrics_fillrate
+    description: "Fill-rate metrics for occupancy government input — PREDICTION_PRERUN."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+  - name: int_cp__pp_cst_ent_qc_metrics_fillrate
+    description: "Fill-rate metrics for construction type enterprise input — PREDICTION_PRERUN."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+  - name: int_cp__pp_cst_gov_qc_metrics_fillrate
+    description: "Fill-rate metrics for construction type government input — PREDICTION_PRERUN."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+  - name: int_cp__pp_cns_ent_qc_metrics_fillrate
+    description: "Fill-rate metrics for census enterprise input — PREDICTION_PRERUN."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+  - name: int_cp__pp_cns_gov_qc_metrics_fillrate
+    description: "Fill-rate metrics for census government input — PREDICTION_PRERUN."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+  - name: int_cp__pp_csf_ent_qc_metrics_fillrate
+    description: "Fill-rate metrics for CSF enterprise input — PREDICTION_PRERUN."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+  - name: int_cp__pp_csf_gov_qc_metrics_fillrate
+    description: "Fill-rate metrics for CSF government input — PREDICTION_PRERUN."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+  - name: int_cp__pp_cac_ent_qc_metrics_fillrate
+    description: "Fill-rate metrics for CAC enterprise input — PREDICTION_PRERUN."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+  - name: int_cp__pp_cac_gov_qc_metrics_fillrate
+    description: "Fill-rate metrics for CAC government input — PREDICTION_PRERUN."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, feature_name, RUN_DATE]
+
+  # ============================================================
+  # Distribution QC metrics (pr + pp — selected)
+  # ============================================================
+  - name: int_cp__pr_occ_ent_qc_metrics_dist
+    description: "Distribution metrics for occupancy enterprise output — PREDICTION_COMPLETE."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, metric_name, metric_bin, RUN_DATE]
+
+  - name: int_cp__pr_cst_ent_qc_metrics_dist
+    description: "Distribution metrics for construction type enterprise output — PREDICTION_COMPLETE."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, mdl_version, metric_name, metric_bin, RUN_DATE]
+
+  # ============================================================
+  # Stats QC metrics
+  # ============================================================
+  - name: int_cp__pr_occ_qc_metrics_stats
+    description: >
+      Statistical summary (count, distinct, min, max, avg) for each feature
+      column in occupancy combined output — PREDICTION_COMPLETE.
+    columns:
+      - name: mdl_name
+        tests: [not_null]
+      - name: var_name
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, var_name, RUN_DATE]
+
+  - name: int_cp__pr_cst_qc_metrics_stats
+    description: "Stats metrics for construction type output — PREDICTION_COMPLETE."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, var_name, RUN_DATE]
+
+  - name: int_cp__pr_cns_qc_metrics_stats
+    description: "Stats metrics for census output — PREDICTION_COMPLETE."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, var_name, RUN_DATE]
+
+  - name: int_cp__pp_occ_qc_metrics_stats
+    description: "Stats metrics for occupancy input — PREDICTION_PRERUN."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, var_name, RUN_DATE]
+
+  - name: int_cp__pp_cst_qc_metrics_stats
+    description: "Stats metrics for construction type input — PREDICTION_PRERUN."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, var_name, RUN_DATE]
+
+  - name: int_cp__pp_cns_qc_metrics_stats
+    description: "Stats metrics for census input — PREDICTION_PRERUN."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [mdl_name, var_name, RUN_DATE]
+
+  # ============================================================
+  # Combined union views
+  # ============================================================
+  - name: int_cp__pr_qc_metrics_fillrate_all
+    description: >
+      Union of all PREDICTION_COMPLETE per-model/version fillrate tables.
+      Equivalent to VW_02_cp_pr_qc_metrics_fillrate.
+
+  - name: int_cp__pr_qc_metrics_dist_all
+    description: >
+      Union of all PREDICTION_COMPLETE per-model/version distribution tables.
+      Equivalent to VW_02_cp_pr_qc_metrics_dist.
+
+  - name: int_cp__pr_cac_qc_metrics_fillrate
+    description: "Union of PREDICTION_COMPLETE CAC fillrate tables. Equivalent to VW_02_cp_pr_cac_qc_metrics_fillrate."
+
+  - name: int_cp__pr_cac_qc_metrics_dist
+    description: "Union of PREDICTION_COMPLETE CAC distribution tables. Equivalent to VW_02_cp_pr_cac_qc_metrics_dist."
+
+  - name: int_cp__pp_qc_metrics_fillrate_all
+    description: "Union of all PREDICTION_PRERUN per-model/version fillrate tables. Equivalent to VW_02_cp_pp_qc_metrics_fillrate."
+
+  - name: int_cp__pp_qc_metrics_dist_all
+    description: "Union of all PREDICTION_PRERUN per-model/version distribution tables. Equivalent to VW_02_cp_pp_qc_metrics_dist."
+
+  - name: int_cp__pp_cac_qc_metrics_fillrate
+    description: "Union of PREDICTION_PRERUN CAC fillrate tables."
+
+  - name: int_cp__pp_cac_qc_metrics_dist
+    description: "Union of PREDICTION_PRERUN CAC distribution tables."
+
+  # ============================================================
+  # Intermediate QC results (pre-mart)
+  # ============================================================
+  - name: int_cp__pr_qc_intmd_results
+    description: >
+      All QC check failures for PREDICTION_COMPLETE core models.
+      One row per failing check per run. Empty when all checks pass.
+    columns:
+      - name: JOB_ID
+        tests: [not_null]
+      - name: mdl_name
+        tests: [not_null]
+      - name: event_type
+        tests:
+          - accepted_values:
+              values: ["PREDICTION_COMPLETE"]
+      - name: qc_flag_type
+        tests:
+          - accepted_values:
+              values: ["QC_VALIDATION_FAILURE", "QC_VALIDATION_SUCCESS"]
+
+  - name: int_cp__pr_cac_qc_intmd_results
+    description: "QC check failures for PREDICTION_COMPLETE CAC models."
+    columns:
+      - name: event_type
+        tests:
+          - accepted_values:
+              values: ["PREDICTION_COMPLETE"]
+
+  - name: int_cp__pp_qc_intmd_results
+    description: "QC check failures for PREDICTION_PRERUN core models."
+    columns:
+      - name: event_type
+        tests:
+          - accepted_values:
+              values: ["PREDICTION_PRERUN"]
+
+  - name: int_cp__pp_cac_qc_intmd_results
+    description: "QC check failures for PREDICTION_PRERUN CAC models."
+    columns:
+      - name: event_type
+        tests:
+          - accepted_values:
+              values: ["PREDICTION_PRERUN"]

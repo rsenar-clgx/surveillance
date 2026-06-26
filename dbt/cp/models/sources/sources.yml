@@ -1,0 +1,146 @@
+version: 2
+
+sources:
+  - name: cp_system_logs
+    database: "{{ env_var('DBT_GCP_PROJECT') }}"
+    schema: ampd_System_Logs
+    description: >
+      System log dataset for CP pipeline events, run tracking, and loading logs.
+    tables:
+      - name: cp_qc_metrics_tracking
+        description: >
+          Tracks CP pipeline pub/sub event milestones (PREDICTION_PRERUN, PREDICTION_COMPLETE).
+          Used to determine the latest RUN_ID and DELTA_DATE for each pipeline run.
+        columns:
+          - name: event_type
+            description: "PREDICTION_PRERUN or PREDICTION_COMPLETE"
+          - name: pipeline_run_uid
+            description: "Unique identifier for the pipeline run"
+          - name: pubsub_topic
+            description: "Pub/Sub topic that triggered this event"
+          - name: event_timestamp
+            description: "Timestamp when the event was received"
+        freshness:
+          warn_after: {count: 3, period: day}
+          error_after: {count: 7, period: day}
+        loaded_at_field: event_timestamp
+
+      - name: ml_qc_pubsub_start_message_log
+        description: >
+          Raw pub/sub start messages from ML pipelines. Contains JSON payload
+          with data_set_location used to resolve dynamic source table names.
+        columns:
+          - name: pubsub_topic
+          - name: event_type
+          - name: pipeline_run_uid
+          - name: data_sets
+            description: "JSON payload with data_set_location of ML output tables"
+          - name: System_Insert_Date
+
+      - name: 01_CP_Loading_Log
+        identifier: "01_CP_Loading_Log"
+        description: >
+          Audit log for all CP 01-layer table load operations.
+          Records step-by-step execution status for each table load.
+        columns:
+          - name: JOB_ID
+          - name: TABLE_NAME
+          - name: LOAD_TIMESTAMP
+          - name: STATUS
+          - name: CRITERIA_TYPE
+          - name: CRITERIA_VALUE
+          - name: SOURCE_FILENAME
+          - name: STEP_NUMBER
+          - name: RECORD_CNT
+          - name: DELETED_RECORD_CNT
+          - name: ADDED_RECORD_CNT
+          - name: BQ_ERROR
+          - name: LOADING_TYPE
+
+  - name: cp_staging_complete
+    database: "{{ env_var('DBT_GCP_PROJECT') }}"
+    schema: ampd_01_cp_pred_results
+    description: >
+      01-layer PREDICTION_COMPLETE output tables. Loaded from ML model output
+      after each prediction run completes successfully.
+    tables:
+      - name: 01_cp_pr_occ_output
+        identifier: "01_cp_pr_occ_output"
+        description: "Occupancy model combined output (all records, current run)"
+      - name: 01_cp_pr_occ_ent_output
+        identifier: "01_cp_pr_occ_ent_output"
+        description: "Occupancy enterprise model output"
+      - name: 01_cp_pr_occ_gov_output
+        identifier: "01_cp_pr_occ_gov_output"
+        description: "Occupancy government model output"
+      - name: 01_cp_pr_cst_output
+        identifier: "01_cp_pr_cst_output"
+        description: "Construction type model combined output"
+      - name: 01_cp_pr_cst_ent_output
+        identifier: "01_cp_pr_cst_ent_output"
+        description: "Construction type enterprise model output"
+      - name: 01_cp_pr_cst_gov_output
+        identifier: "01_cp_pr_cst_gov_output"
+        description: "Construction type government model output"
+      - name: 01_cp_pr_cns_ent_output
+        identifier: "01_cp_pr_cns_ent_output"
+        description: "Census enterprise model output"
+      - name: 01_cp_pr_cns_gov_output
+        identifier: "01_cp_pr_cns_gov_output"
+        description: "Census government model output"
+      - name: 01_cp_pr_csf_ent_output
+        identifier: "01_cp_pr_csf_ent_output"
+        description: "Collateral score factor enterprise model output"
+      - name: 01_cp_pr_csf_gov_output
+        identifier: "01_cp_pr_csf_gov_output"
+        description: "Collateral score factor government model output"
+      - name: 01_cp_pr_cac_ent_output
+        identifier: "01_cp_pr_cac_ent_output"
+        description: "Combined assessment combined enterprise model output"
+      - name: 01_cp_pr_cac_gov_output
+        identifier: "01_cp_pr_cac_gov_output"
+        description: "Combined assessment combined government model output"
+
+  - name: cp_staging_prerun
+    database: "{{ env_var('DBT_GCP_PROJECT') }}"
+    schema: ampd_01_cp_pred_pre
+    description: >
+      01-layer PREDICTION_PRERUN input tables. Loaded from ML model input
+      data before each prediction run to validate input quality.
+    tables:
+      - name: 01_cp_pp_occ_input
+        identifier: "01_cp_pp_occ_input"
+        description: "Occupancy model combined input (all records, current run)"
+      - name: 01_cp_pp_occ_ent_input
+        identifier: "01_cp_pp_occ_ent_input"
+        description: "Occupancy enterprise model input"
+      - name: 01_cp_pp_occ_gov_input
+        identifier: "01_cp_pp_occ_gov_input"
+        description: "Occupancy government model input"
+      - name: 01_cp_pp_cst_input
+        identifier: "01_cp_pp_cst_input"
+        description: "Construction type model combined input"
+      - name: 01_cp_pp_cst_ent_input
+        identifier: "01_cp_pp_cst_ent_input"
+        description: "Construction type enterprise model input"
+      - name: 01_cp_pp_cst_gov_input
+        identifier: "01_cp_pp_cst_gov_input"
+        description: "Construction type government model input"
+      - name: 01_cp_pp_cns_ent_input
+        identifier: "01_cp_pp_cns_ent_input"
+        description: "Census enterprise model input"
+      - name: 01_cp_pp_cns_gov_input
+        identifier: "01_cp_pp_cns_gov_input"
+        description: "Census government model input"
+      - name: 01_cp_pp_csf_ent_input
+        identifier: "01_cp_pp_csf_ent_input"
+        description: "Collateral score factor enterprise model input"
+      - name: 01_cp_pp_csf_gov_input
+        identifier: "01_cp_pp_csf_gov_input"
+        description: "Collateral score factor government model input"
+      - name: 01_cp_pp_cac_ent_input
+        identifier: "01_cp_pp_cac_ent_input"
+        description: "Combined assessment combined enterprise model input"
+      - name: 01_cp_pp_cac_gov_input
+        identifier: "01_cp_pp_cac_gov_input"
+        description: "Combined assessment combined government model input"

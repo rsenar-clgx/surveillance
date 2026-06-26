@@ -1,0 +1,297 @@
+version: 2
+
+models:
+  # ============================================================
+  # PREDICTION_COMPLETE (pr) — Model Output Staging Tables
+  # ============================================================
+
+  - name: stg_cp__pr_occ_ent_output
+    description: >
+      Occupancy (enterprise) model output — current prediction run.
+      Loaded from ML source after PREDICTION_COMPLETE event (CP_TO_AMPD_QC_EVENTS).
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+      - name: RUN_ID
+        tests: [not_null]
+      - name: JOB_ID
+        tests: [not_null]
+      - name: load_date_01
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pr_occ_gov_output
+    description: >
+      Occupancy (government) model output — current prediction run.
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+      - name: RUN_ID
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pr_occ_output
+    description: >
+      Occupancy model combined output (enterprise + government) — current prediction run.
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pr_cst_ent_output
+    description: >
+      Construction type (enterprise) model output — current prediction run.
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pr_cst_gov_output
+    description: >
+      Construction type (government) model output — current prediction run.
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pr_cst_output
+    description: >
+      Construction type model combined output — current prediction run.
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pr_cns_ent_output
+    description: >
+      Census (enterprise) model output — current prediction run.
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pr_cns_gov_output
+    description: >
+      Census (government) model output — current prediction run.
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pr_csf_ent_output
+    description: >
+      Collateral score factor (enterprise) model output — current prediction run.
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pr_csf_gov_output
+    description: >
+      Collateral score factor (government) model output — current prediction run.
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pr_cac_ent_output
+    description: >
+      Combined assessment (enterprise) model output — current prediction run.
+      Triggered by CP_CAC_TO_AMPD_QC_EVENTS pub/sub topic.
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pr_cac_gov_output
+    description: >
+      Combined assessment (government) model output — current prediction run.
+      Triggered by CP_CAC_TO_AMPD_QC_EVENTS pub/sub topic.
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  # ============================================================
+  # PREDICTION_PRERUN (pp) — Model Input Staging Tables
+  # ============================================================
+
+  - name: stg_cp__pp_occ_ent_input
+    description: >
+      Occupancy (enterprise) model input — current pre-run batch.
+      Loaded from ML source after PREDICTION_PRERUN event.
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pp_occ_gov_input
+    description: "Occupancy (government) model input — current pre-run batch."
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pp_occ_input
+    description: "Occupancy model combined input — current pre-run batch."
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+
+  - name: stg_cp__pp_cst_ent_input
+    description: "Construction type (enterprise) model input — current pre-run batch."
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pp_cst_gov_input
+    description: "Construction type (government) model input — current pre-run batch."
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pp_cst_input
+    description: "Construction type model combined input — current pre-run batch."
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+
+  - name: stg_cp__pp_cns_ent_input
+    description: "Census (enterprise) model input — current pre-run batch."
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pp_cns_gov_input
+    description: "Census (government) model input — current pre-run batch."
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pp_csf_ent_input
+    description: "Collateral score factor (enterprise) model input — current pre-run batch."
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pp_csf_gov_input
+    description: "Collateral score factor (government) model input — current pre-run batch."
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pp_cac_ent_input
+    description: >
+      Combined assessment (enterprise) model input — current pre-run batch.
+      Triggered by CP_CAC_TO_AMPD_QC_EVENTS pub/sub topic.
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]
+
+  - name: stg_cp__pp_cac_gov_input
+    description: >
+      Combined assessment (government) model input — current pre-run batch.
+      Triggered by CP_CAC_TO_AMPD_QC_EVENTS pub/sub topic.
+    columns:
+      - name: srb_key
+        tests: [not_null]
+      - name: RUN_DATE
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [srb_key, RUN_DATE]

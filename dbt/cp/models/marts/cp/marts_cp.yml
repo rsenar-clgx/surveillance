@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: mart_cp__pr_qc_results
+    description: >
+      Final QC verdict table for PREDICTION_COMPLETE core models (occ, cst, cns, csf).
+      One row per pipeline run, with overall pass/fail status and concatenated
+      failure descriptions. Partitioned by run_date, clustered by response_type/event_type.
+      
+      Equivalent to legacy ampd_02_cp.02_cp_qc_results filtered by event_metadata = 'CP_TO_AMPD_QC_EVENTS'.
+    columns:
+      - name: job_id
+        tests: [not_null]
+      - name: run_sequence_id
+        tests: [not_null, unique]
+      - name: pipeline_run_uid
+        tests: [not_null]
+      - name: run_date
+        tests: [not_null]
+      - name: response_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["PREDICTION_COMPLETE"]
+      - name: event_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["QC_VALIDATION_SUCCESS", "QC_VALIDATION_FAILURE"]
+      - name: pass_or_fail_flag
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["QC_VALIDATION_SUCCESS", "QC_VALIDATION_FAILURE"]
+
+  - name: mart_cp__pr_cac_qc_results
+    description: >
+      Final QC verdict table for PREDICTION_COMPLETE CAC models.
+      Equivalent to legacy ampd_02_cp.02_cp_cac_qc_results.
+    columns:
+      - name: run_sequence_id
+        tests: [not_null, unique]
+      - name: pipeline_run_uid
+        tests: [not_null]
+      - name: response_type
+        tests:
+          - accepted_values:
+              values: ["PREDICTION_COMPLETE"]
+      - name: pass_or_fail_flag
+        tests:
+          - accepted_values:
+              values: ["QC_VALIDATION_SUCCESS", "QC_VALIDATION_FAILURE"]
+
+  - name: mart_cp__pp_qc_results
+    description: >
+      Final QC verdict table for PREDICTION_PRERUN core models (occ, cst, cns, csf).
+      Equivalent to legacy ampd_02_cp.02_cp_qc_results rows with response_type = 'PREDICTION_PRERUN'.
+    columns:
+      - name: run_sequence_id
+        tests: [not_null, unique]
+      - name: pipeline_run_uid
+        tests: [not_null]
+      - name: response_type
+        tests:
+          - accepted_values:
+              values: ["PREDICTION_PRERUN"]
+      - name: pass_or_fail_flag
+        tests:
+          - accepted_values:
+              values: ["QC_VALIDATION_SUCCESS", "QC_VALIDATION_FAILURE"]
+
+  - name: mart_cp__pp_cac_qc_results
+    description: >
+      Final QC verdict table for PREDICTION_PRERUN CAC models.
+    columns:
+      - name: run_sequence_id
+        tests: [not_null, unique]
+      - name: pipeline_run_uid
+        tests: [not_null]
+      - name: response_type
+        tests:
+          - accepted_values:
+              values: ["PREDICTION_PRERUN"]
+      - name: pass_or_fail_flag
+        tests:
+          - accepted_values:
+              values: ["QC_VALIDATION_SUCCESS", "QC_VALIDATION_FAILURE"]

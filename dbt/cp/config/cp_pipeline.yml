@@ -1,0 +1,154 @@
+version: 1
+
+global:
+  timezone: "UTC"
+  product_group: "CP"
+  audit:
+    load_date_field_by_layer:
+      staging: "load_date_01"
+      intermediate: "load_date_02"
+      marts: "load_date_02"
+    lineage_fields:
+      - "RUN_ID"
+      - "RUN_DATE"
+      - "JOB_ID"
+  incremental:
+    default_mode: "CRITERIA_PROCEDURE"
+    lookback_days: 7
+    dist_shift_threshold: 0.10
+    record_count_drop_threshold: 0.05
+    fill_rate_drop_threshold: 0.10
+  system_log_dataset: "ampd_System_Logs"
+  loading_log: "01_CP_Loading_Log"
+
+datasets:
+  staging_prerun: "ampd_01_cp_pred_pre"
+  staging_complete: "ampd_01_cp_pred_results"
+  intermediate: "ampd_02_cp"
+  marts: "ampd_02_cp"
+
+pipeline_stages:
+  - name: "PREDICTION_PRERUN"
+    code: "pp"
+    staging_dataset: "ampd_01_cp_pred_pre"
+    pubsub_topics:
+      default: "CP_TO_AMPD_QC_EVENTS"
+      temp: "TEMP_CP_TO_AMPD_QC_EVENTS"
+      cac: "CP_CAC_TO_AMPD_QC_EVENTS"
+  - name: "PREDICTION_COMPLETE"
+    code: "pr"
+    staging_dataset: "ampd_01_cp_pred_results"
+    pubsub_topics:
+      default: "CP_TO_AMPD_QC_EVENTS"
+      temp: "TEMP_CP_TO_AMPD_QC_EVENTS"
+      cac: "CP_CAC_TO_AMPD_QC_EVENTS"
+
+models:
+  - name: "occ"
+    label: "Occupancy"
+    versions: ["ent", "gov"]
+    combined_table: true
+    stages: ["pp", "pr"]
+    pp_io: "input"
+    pr_io: "output"
+    pubsub_topic: "CP_TO_AMPD_QC_EVENTS"
+    src_filter:
+      ent: "%occ%_enterprise"
+      gov: "%occ%_government"
+    unique_keys:
+      staging: ["srb_key", "RUN_DATE"]
+      qc_metrics_fillrate: ["mdl_name", "mdl_version", "feature_name", "RUN_DATE"]
+      qc_metrics_dist: ["mdl_name", "mdl_version", "metric_name", "metric_bin", "RUN_DATE"]
+      qc_metrics_stats: ["mdl_name", "var_name", "RUN_DATE"]
+    qc_rules:
+      prediction_complete:
+        unique_value_checks:
+          - var_name: "occ_predicted_occupancy_category"
+            expected_distinct_count: null
+          - var_name: "occ_predicted_occupancy_category_confidence_rank"
+            expected_distinct_count: null
+
+  - name: "cst"
+    label: "Construction Type"
+    versions: ["ent", "gov"]
+    combined_table: true
+    stages: ["pp", "pr"]
+    pp_io: "input"
+    pr_io: "output"
+    pubsub_topic: "CP_TO_AMPD_QC_EVENTS"
+    src_filter:
+      ent: "%cst%_enterprise"
+      gov: "%cst%_government"
+    unique_keys:
+      staging: ["srb_key", "RUN_DATE"]
+      qc_metrics_fillrate: ["mdl_name", "mdl_version", "feature_name", "RUN_DATE"]
+      qc_metrics_dist: ["mdl_name", "mdl_version", "metric_name", "metric_bin", "RUN_DATE"]
+      qc_metrics_stats: ["mdl_name", "var_name", "RUN_DATE"]
+    qc_rules:
+      prediction_complete:
+        unique_value_checks:
+          - var_name: "cst_predicted_construction_type"
+            expected_distinct_count: 6
+          - var_name: "cst_predicted_construction_type_confidence_rank"
+            expected_distinct_count: 5
+
+  - name: "cns"
+    label: "Census"
+    versions: ["ent", "gov"]
+    combined_table: false
+    stages: ["pp", "pr"]
+    pp_io: "input"
+    pr_io: "output"
+    pubsub_topic: "CP_TO_AMPD_QC_EVENTS"
+    src_filter:
+      ent: "%cns%_enterprise"
+      gov: "%cns%_government"
+    unique_keys:
+      staging: ["srb_key", "RUN_DATE"]
+      qc_metrics_fillrate: ["mdl_name", "mdl_version", "feature_name", "RUN_DATE"]
+      qc_metrics_dist: ["mdl_name", "mdl_version", "metric_name", "metric_bin", "RUN_DATE"]
+      qc_metrics_stats: ["mdl_name", "var_name", "RUN_DATE"]
+
+  - name: "csf"
+    label: "Collateral Score Factor"
+    versions: ["ent", "gov"]
+    combined_table: false
+    stages: ["pp", "pr"]
+    pp_io: "input"
+    pr_io: "output"
+    pubsub_topic: "CP_TO_AMPD_QC_EVENTS"
+    src_filter:
+      ent: "%csf%_enterprise"
+      gov: "%csf%_government"
+    unique_keys:
+      staging: ["srb_key", "RUN_DATE"]
+      qc_metrics_fillrate: ["mdl_name", "mdl_version", "feature_name", "RUN_DATE"]
+      qc_metrics_dist: ["mdl_name", "mdl_version", "metric_name", "metric_bin", "RUN_DATE"]
+
+  - name: "cac"
+    label: "Combined Assessment Combined"
+    versions: ["ent", "gov"]
+    combined_table: false
+    stages: ["pp", "pr"]
+    pp_io: "input"
+    pr_io: "output"
+    pubsub_topic: "CP_CAC_TO_AMPD_QC_EVENTS"
+    src_filter:
+      ent: "%cac%_enterprise"
+      gov: "%cac%_government"
+    unique_keys:
+      staging: ["srb_key", "RUN_DATE"]
+      qc_metrics_fillrate: ["mdl_name", "mdl_version", "feature_name", "RUN_DATE"]
+      qc_metrics_dist: ["mdl_name", "mdl_version", "metric_name", "metric_bin", "RUN_DATE"]
+
+qc_result_tables:
+  - table: "02_cp_qc_results"
+    event_metadata_filter: "CP_TO_AMPD_QC_EVENTS"
+    intmd_table: "02_cp_qc_intmd_results"
+    models: ["occ", "cst", "cns", "csf"]
+    stages: ["pp", "pr"]
+  - table: "02_cp_cac_qc_results"
+    event_metadata_filter: "CP_CAC_TO_AMPD_QC_EVENTS"
+    intmd_table: "02_cp_cac_qc_intmd_results"
+    models: ["cac"]
+    stages: ["pp", "pr"]

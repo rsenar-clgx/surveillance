@@ -1,0 +1,48 @@
+{{ config(
+    materialized     = 'incremental',
+    unique_key       = ['mdl_name', 'mdl_version', 'metric_name', 'metric_bin', 'RUN_DATE'],
+    incremental_strategy = 'merge',
+    tags             = ['intermediate', 'cp', 'pp', 'qc_metrics', 'dist']
+) }}
+
+{#
+  Distribution QC metrics for cns/gov — PREDICTION_PRERUN.
+  For each categorical/binned column, computes metric_cnt and metric_per (proportion).
+  One row per (mdl_name, mdl_version, metric_name, metric_bin, RUN_DATE).
+
+  Equivalent to legacy 02_cp_pp_cns_gov_qc_metrics_dist.
+#}
+
+with run_meta as (
+    select
+        cast(unix_seconds(current_timestamp()) as string)                 as JOB_ID,
+        {{ cp_get_run_id('PREDICTION_PRERUN', 'CP_TO_AMPD_QC_EVENTS') }}         as RUN_ID,
+        cast({{ cp_get_delta_date('PREDICTION_PRERUN', 'CP_TO_AMPD_QC_EVENTS') }} as date) as RUN_DATE
+),
+
+source_data as (
+    select *
+    from {{ ref('stg_cp__pp_cns_gov_input') }}
+    {%- if is_incremental() %}
+    where {{ cp_intermediate_incremental_filter('PREDICTION_PRERUN', 'CP_TO_AMPD_QC_EVENTS') }}
+    {%- endif %}
+)
+
+,dist_1 as (
+    select
+        m.JOB_ID,
+        'cns'            as mdl_name,
+        'gov'         as mdl_version,
+        'cns_predicted_value'         as metric_name,
+        cast(cns_predicted_value as string) as metric_bin,
+        count(*)                as metric_cnt,
+        round(count(*) * 1.0 / sum(count(*)) over (), 3) as metric_per,
+        m.RUN_ID,
+        m.RUN_DATE,
+        current_datetime()      as load_date_02
+    from source_data
+    cross join run_meta m
+    group by cns_predicted_value, m.JOB_ID, m.RUN_ID, m.RUN_DATE
+)
+
+select * from dist_1
