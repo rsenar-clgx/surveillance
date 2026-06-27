@@ -1,0 +1,104 @@
+[0m18:10:51.641738 [debug] [MainThread]: Got an exception trying to initialize tracking
+
+
+============================== 18:10:51.676433 | 7b91bfe3-f1d4-4a17-9107-7fc22a110d32 ==============================
+[0m18:10:51.676433 [info ] [MainThread]: Running with dbt=1.8.7
+[0m18:10:51.677084 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'version_check': 'True', 'fail_fast': 'False', 'log_path': '/Users/RSenar/workspace/surveillance/dbt/cp/logs', 'profiles_dir': 'profiles', 'debug': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'None', 'quiet': 'False', 'no_print': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'static_parser': 'True', 'invocation_command': 'dbt docs serve --port 9999 --target dev --profiles-dir profiles', 'introspect': 'True', 'target_path': 'None', 'log_format': 'default', 'send_anonymous_usage_stats': 'True'}
+[0m18:10:51.680718 [error] [MainThread]: Encountered an error:
+Runtime Error
+  Could not find profile named 'ampd_cp'
+[0m18:10:51.682403 [debug] [MainThread]: Resource report: {"command_name": "serve", "command_wall_clock_time": 0.071214795, "process_user_time": 0.653316, "process_kernel_time": 0.133707, "process_mem_max_rss": "88162304", "command_success": false, "process_in_blocks": "0", "process_out_blocks": "0"}
+[0m18:10:51.682860 [debug] [MainThread]: Command `dbt docs serve` failed at 18:10:51.682807 after 0.07 seconds
+[0m18:10:51.683092 [debug] [MainThread]: Flushing usage events
+[0m18:11:38.212666 [debug] [MainThread]: Got an exception trying to initialize tracking
+
+
+============================== 18:11:38.238722 | 00c119e7-ea8a-4310-ba43-659502dd5d01 ==============================
+[0m18:11:38.238722 [info ] [MainThread]: Running with dbt=1.8.7
+[0m18:11:38.239394 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'debug': 'False', 'version_check': 'True', 'log_path': '/Users/RSenar/workspace/surveillance/dbt/cp/logs', 'profiles_dir': 'profiles', 'fail_fast': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'None', 'quiet': 'False', 'no_print': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'introspect': 'True', 'invocation_command': 'dbt docs serve --port 9999 --target dev --profiles-dir profiles', 'static_parser': 'True', 'target_path': 'None', 'log_format': 'default', 'send_anonymous_usage_stats': 'True'}
+[0m18:11:39.957693 [error] [MainThread]: Encountered an error:
+[Errno 2] No such file or directory: '/Users/RSenar/workspace/surveillance/dbt/cp/target'
+[0m18:11:39.965258 [error] [MainThread]: Traceback (most recent call last):
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/cli/requires.py", line 138, in wrapper
+    result, success = func(*args, **kwargs)
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/cli/requires.py", line 101, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/cli/requires.py", line 218, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/cli/requires.py", line 247, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/cli/requires.py", line 294, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/cli/main.py", line 303, in docs_serve
+    results = task.run()
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/task/docs/serve.py", line 15, in run
+    os.chdir(self.config.project_target_path)
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/RSenar/workspace/surveillance/dbt/cp/target'
+
+[0m18:11:39.965671 [debug] [MainThread]: Resource report: {"command_name": "serve", "command_wall_clock_time": 1.7843215, "process_user_time": 2.145088, "process_kernel_time": 2.607269, "process_mem_max_rss": "205766656", "command_success": false, "process_in_blocks": "0", "process_out_blocks": "0"}
+[0m18:11:39.966057 [debug] [MainThread]: Command `dbt docs serve` failed at 18:11:39.966007 after 1.78 seconds
+[0m18:11:39.966292 [debug] [MainThread]: Flushing usage events
+[0m18:12:28.322351 [debug] [MainThread]: Got an exception trying to initialize tracking
+
+
+============================== 18:12:28.340326 | fa1f2a6a-5108-49e5-a71b-0443bd86f489 ==============================
+[0m18:12:28.340326 [info ] [MainThread]: Running with dbt=1.8.7
+[0m18:12:28.341028 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'fail_fast': 'False', 'version_check': 'True', 'log_path': '/Users/RSenar/workspace/surveillance/dbt/cp/logs', 'debug': 'False', 'profiles_dir': 'profiles', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'None', 'quiet': 'False', 'no_print': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'invocation_command': 'dbt docs serve --port 9999 --target dev --profiles-dir profiles', 'static_parser': 'True', 'log_format': 'default', 'target_path': 'None', 'introspect': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m18:12:52.506886 [error] [MainThread]: Encountered an error:
+
+[0m18:12:52.537798 [error] [MainThread]: Traceback (most recent call last):
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/cli/requires.py", line 138, in wrapper
+    result, success = func(*args, **kwargs)
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/cli/requires.py", line 101, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/cli/requires.py", line 218, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/cli/requires.py", line 247, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/cli/requires.py", line 294, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/cli/main.py", line 303, in docs_serve
+    results = task.run()
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/task/docs/serve.py", line 29, in run
+    httpd.serve_forever()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 232, in serve_forever
+    ready = selector.select(poll_interval)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/selectors.py", line 416, in select
+    fd_event_list = self._selector.poll(timeout)
+KeyboardInterrupt
+
+[0m18:12:52.538631 [debug] [MainThread]: Resource report: {"command_name": "serve", "command_wall_clock_time": 24.246809, "process_user_time": 2.07366, "process_kernel_time": 2.680951, "process_mem_max_rss": "205438976", "command_success": false, "process_in_blocks": "0", "process_out_blocks": "0"}
+[0m18:12:52.539370 [debug] [MainThread]: Command `dbt docs serve` failed at 18:12:52.539290 after 24.25 seconds
+[0m18:12:52.539760 [debug] [MainThread]: Flushing usage events
+[0m18:13:16.647737 [debug] [MainThread]: Got an exception trying to initialize tracking
+
+
+============================== 18:13:16.676239 | 22b5d18b-7d5b-4c20-bf10-e28c45ca5a2b ==============================
+[0m18:13:16.676239 [info ] [MainThread]: Running with dbt=1.8.7
+[0m18:13:16.676880 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'version_check': 'True', 'fail_fast': 'False', 'log_path': '/Users/RSenar/workspace/surveillance/dbt/cp/logs', 'debug': 'False', 'profiles_dir': 'profiles', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'None', 'quiet': 'False', 'no_print': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'invocation_command': 'dbt docs serve --port 9999 --target dev --profiles-dir profiles', 'static_parser': 'True', 'log_format': 'default', 'target_path': 'None', 'introspect': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m18:13:31.602015 [error] [MainThread]: Encountered an error:
+
+[0m18:13:31.634425 [error] [MainThread]: Traceback (most recent call last):
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/cli/requires.py", line 138, in wrapper
+    result, success = func(*args, **kwargs)
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/cli/requires.py", line 101, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/cli/requires.py", line 218, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/cli/requires.py", line 247, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/cli/requires.py", line 294, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/cli/main.py", line 303, in docs_serve
+    results = task.run()
+  File "/Users/RSenar/.virtualenv/piq/lib/python3.9/site-packages/dbt/task/docs/serve.py", line 29, in run
+    httpd.serve_forever()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 232, in serve_forever
+    ready = selector.select(poll_interval)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/selectors.py", line 416, in select
+    fd_event_list = self._selector.poll(timeout)
+KeyboardInterrupt
+
+[0m18:13:31.635232 [debug] [MainThread]: Resource report: {"command_name": "serve", "command_wall_clock_time": 15.0215435, "process_user_time": 1.984319, "process_kernel_time": 2.633145, "process_mem_max_rss": "205570048", "command_success": false, "process_in_blocks": "0", "process_out_blocks": "0"}
+[0m18:13:31.635986 [debug] [MainThread]: Command `dbt docs serve` failed at 18:13:31.635898 after 15.02 seconds
+[0m18:13:31.636425 [debug] [MainThread]: Flushing usage events

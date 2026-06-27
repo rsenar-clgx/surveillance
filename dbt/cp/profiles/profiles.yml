@@ -1,0 +1,92 @@
+ampd_cp:
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: clgx-idap-bigquery-dev-71f0
+      dataset: sdp
+      threads: 16
+      timeout_seconds: 3000
+      priority: interactive
+      retries: 3
+    int:
+      type: bigquery
+      method: oauth
+      project: clgx-idap-bigquery-int-278e
+      dataset: sdp
+      threads: 16
+      timeout_seconds: 3000
+      priority: interactive
+      retries: 3
+    prd:
+      type: bigquery
+      method: oauth
+      project: clgx-idap-bigquery-prd-a990
+      dataset: sdp
+      threads: 16
+      timeout_seconds: 3000
+      priority: interactive
+      retries: 3
+
+airflow:
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account-json
+      project: clgx-idap-bigquery-dev-71f0
+      dataset: sdp
+      threads: 16
+      timeout_seconds: 3000
+      priority: interactive
+      retries: 3
+      keyfile_json:
+        type: "{{ env_var('DBT_PROFILES_TYPE') }}"
+        project_id: "{{ env_var('DBT_PROFILES_PROJECT_ID') }}"
+        private_key_id: "{{ env_var('DBT_PROFILES_PRIVATE_KEY_ID') }}"
+        private_key: "{{ env_var('DBT_PROFILES_PRIVATE_KEY') }}"
+        client_email: "{{ env_var('DBT_PROFILES_CLIENT_EMAIL') }}"
+        client_id: "{{ env_var('DBT_PROFILES_CLIENT_ID') }}"
+        auth_uri: "{{ env_var('DBT_PROFILES_AUTH_URI') }}"
+        token_uri: "{{ env_var('DBT_PROFILES_TOKEN_URI') }}"
+        auth_provider_x509_cert_url: "{{ env_var('DBT_PROFILES_AUTH_PROVIDER_X509_CERT_URL') }}"
+        client_x509_cert_url: "{{ env_var('DBT_PROFILES_CLIENT_X509_CERT_URL') }}"
+    int:
+      type: bigquery
+      method: service-account-json
+      project: clgx-idap-bigquery-int-278e
+      dataset: sdp
+      threads: 16
+      timeout_seconds: 3000
+      priority: interactive
+      retries: 3
+      keyfile_json:
+        type: "{{ env_var('DBT_PROFILES_TYPE') }}"
+        project_id: "{{ env_var('DBT_PROFILES_PROJECT_ID') }}"
+        private_key_id: "{{ env_var('DBT_PROFILES_PRIVATE_KEY_ID') }}"
+        private_key: "{{ env_var('DBT_PROFILES_PRIVATE_KEY') }}"
+        client_email: "{{ env_var('DBT_PROFILES_CLIENT_EMAIL') }}"
+        client_id: "{{ env_var('DBT_PROFILES_CLIENT_ID') }}"
+        auth_uri: "{{ env_var('DBT_PROFILES_AUTH_URI') }}"
+        token_uri: "{{ env_var('DBT_PROFILES_TOKEN_URI') }}"
+        auth_provider_x509_cert_url: "{{ env_var('DBT_PROFILES_AUTH_PROVIDER_X509_CERT_URL') }}"
+        client_x509_cert_url: "{{ env_var('DBT_PROFILES_CLIENT_X509_CERT_URL') }}"
+    prd:
+      type: bigquery
+      method: service-account-json
+      project: clgx-idap-bigquery-prd-a990
+      dataset: sdp
+      threads: 16
+      timeout_seconds: 3000
+      priority: interactive
+      retries: 3
+      keyfile_json:
+        type: "{{ env_var('DBT_PROFILES_TYPE') }}"
+        project_id: "{{ env_var('DBT_PROFILES_PROJECT_ID') }}"
+        private_key_id: "{{ env_var('DBT_PROFILES_PRIVATE_KEY_ID') }}"
+        private_key: "{{ env_var('DBT_PROFILES_PRIVATE_KEY') }}"
+        client_email: "{{ env_var('DBT_PROFILES_CLIENT_EMAIL') }}"
+        client_id: "{{ env_var('DBT_PROFILES_CLIENT_ID') }}"
+        auth_uri: "{{ env_var('DBT_PROFILES_AUTH_URI') }}"
+        token_uri: "{{ env_var('DBT_PROFILES_TOKEN_URI') }}"
+        auth_provider_x509_cert_url: "{{ env_var('DBT_PROFILES_AUTH_PROVIDER_X509_CERT_URL') }}"
+        client_x509_cert_url: "{{ env_var('DBT_PROFILES_CLIENT_X509_CERT_URL') }}"
